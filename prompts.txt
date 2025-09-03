@@ -1,0 +1,119 @@
+Write each prompt I send to you into a file prompts.txt, so I can audit the
+work.
+
+our task is to create a full-stack "Feature Voting System." The system will consist of a Django REST Framework backend API and a native Android (Kotlin) frontend application.
+
+Here is the complete system specification:
+Part 1: Backend API (Django REST Framework)
+
+    Environment & Setup:
+
+        Technology: Python 3.13, Django, Django REST Framework.
+
+        Dependency Management: Use Poetry to manage the environment and dependencies.
+
+        Dependencies: django, djangorestframework, django-cors-headers.
+
+        Database: Use the default SQLite database.
+
+        Project Structure: A Django project named feature_voting with an app named features.
+
+        Configuration: Configure CORS to allow requests from http://localhost and http://127.0.0.1.
+
+    Data Model:
+
+        Create a single model named Feature with the following fields:
+
+            id: Primary Key (auto-generated).
+
+            title: CharField(max_length=100).
+
+            description: TextField().
+
+            upvotes: IntegerField(default=0).
+
+            created_at: DateTimeField(auto_now_add=True).
+
+    API Contract (/api/features/):
+
+        Implement a FeatureViewSet using DRF's ModelViewSet.
+
+        The API must expose the following endpoints, following RESTful principles:
+
+            GET /api/features/:
+
+                Action: List all features.
+
+                Response: A JSON array of Feature objects, ordered by created_at in descending order.
+
+            POST /api/features/:
+
+                Action: Create a new feature.
+
+                Request Body: A JSON object with title and description.
+
+                Response: The newly created Feature object.
+
+            POST /api/features/{id}/upvote/:
+
+                Action: A custom action to increment the vote count for a specific feature. This should be the only way to modify the upvotes count.
+
+                Request Body: Empty.
+
+                Response: The updated Feature object with the incremented upvotes count.
+
+Part 2: Frontend Application (Native Android with Kotlin)
+
+    Project Setup:
+
+        Technology: Native Android, Kotlin.
+
+        Template: "Empty Views Activity".
+
+        Architecture: Follow the MVVM (Model-View-ViewModel) pattern using ViewModel, LiveData, and a Repository.
+
+        Dependencies:
+
+            Retrofit & Gson Converter for network communication.
+
+            AndroidX ViewModel & LiveData.
+
+            RecyclerView.
+
+            Material Design Components.
+
+        Permissions: Add the INTERNET permission in the AndroidManifest.xml.
+
+    UI & UX:
+
+        Main Screen (activity_main.xml):
+
+            A RecyclerView to display the list of features.
+
+            A FloatingActionButton (FAB) to add a new feature. Tapping it should open a simple AlertDialog.
+
+            A central ProgressBar to show a loading state while fetching data.
+
+        List Item (item_feature.xml):
+
+            Display the title, description, and the current upvotes count.
+
+            Include a Button or ImageButton labeled "Upvote".
+
+    Functionality:
+
+        On App Launch: The app should immediately call the GET /api/features/ endpoint, display the ProgressBar, and populate the RecyclerView with the results.
+
+        Adding a Feature: Tapping the FAB will show an AlertDialog with input fields for a title and description. On confirmation, the app will call POST /api/features/ with the new data and then refresh the list.
+
+        Upvoting a Feature: Tapping the "Upvote" button on any item will call the POST /api/features/{id}/upvote/ endpoint for that specific feature and then refresh the list to show the new vote count.
+
+        Network Client: Create a singleton Retrofit client pointing to http://10.0.2.2:8000/ to communicate with the local Django development server from the Android emulator.
+
+Let just the backend, delete everything related to the frontend and andorid app
+
+I started with android studio a new project based on "EmptyActivity" template. Use this base project to implement the frontend of the feature voting application
+
+My Django backend is running on http://127.0.0.1:8000/. Please switch that on the app
+
+Now generate the project readme and the .gitignore

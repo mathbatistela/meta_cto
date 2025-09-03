@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Feature Voting App</string>
+    <string name="add_feature">Add Feature</string>
+    <string name="upvote">Upvote</string>
+    <string name="feature_title">Feature Title</string>
+    <string name="feature_description">Feature Description</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="upvotes_count">%d upvotes</string>
+</resources>
